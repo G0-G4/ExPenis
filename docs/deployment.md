@@ -50,6 +50,19 @@ client ─HTTPS─► Caddy (box, ports 80/443, its own Let's Encrypt cert)
 - One-time setup on a new box: `sudo install -d -o gog4 -g gog4 -m 755 /var/www/expenis`,
   add the Caddy block, install the systemd unit.
 
+### Annual review
+
+Caddy serves `/itogi/2026/` from `/var/www/expenis-itogi/2026`, outside the
+Flutter web root. The page signs in through `/api/login` and requests the
+signed-in user's operations through `/api/transactions`.
+
+Publish `index.html`, `review.js`, `style.css`, and `measure.webp` from
+`demos/itogi-2026/` at the chosen commit into a revision directory on the
+server, then point `/var/www/expenis-itogi/2026` at that directory. The local
+file preview loads `demo-data.js` with fictional operations. Apply the Caddy
+route using the site block above. This deploy runs independently of the
+Flutter release workflow.
+
 ## Application observability
 
 See [`deploy/monitoring/README.md`](../deploy/monitoring/README.md) for the privacy contract, runtime flags, readiness/metrics endpoints, project Grafana provisioning and checks. Shared service and bounded storage installation belongs to the private infra repo. Keep common logs at 30 days initially; if capacity requires it, the authorized fallback is 14 days for all log sources. Trace retention targets 7 days and existing metric retention remains 3 months. New observability must pass the 1 GB RAM / 2 GB additional disk gate before rollout. Collector failure does not make the application unready.

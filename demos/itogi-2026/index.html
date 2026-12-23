@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#180f2b">
+  <title>Итоги 2026 · ExPenis</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="#top" aria-label="ExPenis, в начало">
+        <span class="mark" aria-hidden="true"></span>ExPenis
+      </a>
+      <div class="session-controls">
+        <span class="demo-label" id="report-status" hidden></span>
+        <button class="sign-out" id="sign-out" type="button" hidden>Выйти</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="cover" aria-labelledby="cover-title">
+        <div class="cover-copy">
+          <p class="edition">Итоги <span>2026</span></p>
+          <h1 id="cover-title">Размер<br> имеет<br> <em>значение<span>.</span></em></h1>
+          <p class="cover-caption">Сколько пришло, сколько ушло<br>и куда.</p>
+          <a class="button button-lime" id="report-link" href="#login">
+            Смотреть итоги <span class="button-icon" aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div class="cover-art" aria-hidden="true">
+          <div class="cover-rings"></div>
+          <img src="measure.webp" alt="" width="980" height="980" fetchpriority="high">
+        </div>
+        <div class="ruler" aria-hidden="true"></div>
+      </section>
+
+      <section class="login" id="login" aria-labelledby="login-title" hidden>
+        <h2 id="login-title">Войди, чтобы увидеть свои итоги<span>.</span></h2>
+        <form class="login-form" id="login-form" method="post">
+          <label>Логин
+            <input id="login-username" name="username" autocomplete="username" required>
+          </label>
+          <label>Пароль
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button type="submit" class="button button-lime" id="sign-in" disabled>Войти</button>
+        </form>
+        <p class="login-message" id="login-message" role="status"></p>
+      </section>
+
+      <div id="report" tabindex="-1"></div>
+      <noscript><p class="script-note">Включи JavaScript, чтобы войти и посмотреть итоги.</p></noscript>
+    </main>
+
+    <template id="report-template">
+      <section class="empty-report" id="empty-report" hidden>
+        <h2>Пока нет операций за 2026 год<span>.</span></h2>
+      </section>
+
+      <section class="totals" aria-label="Итоги за год">
+        <div class="total">
+          <span class="total-label"><span class="swatch income"></span> Доходы за год</span>
+          <strong id="year-income"></strong>
+        </div>
+        <div class="total">
+          <span class="total-label"><span class="swatch expense"></span> Расходы за год</span>
+          <strong id="year-expense"></strong>
+        </div>
+        <div class="total">
+          <span class="total-label"><span class="operation-mark" aria-hidden="true">≋</span> Операции за год</span>
+          <strong id="year-operations"></strong>
+        </div>
+      </section>
+
+      <section class="months" id="months" aria-labelledby="months-title">
+        <header class="section-header">
+          <div>
+            <h2 id="months-title">Деньги по месяцам<span>.</span></h2>
+            <p id="chart-help">Выбери месяц, чтобы увидеть его итоги.</p>
+          </div>
+          <div class="legend">
+            <span><span class="swatch income"></span> Доходы</span>
+            <span><span class="swatch expense"></span> Расходы</span>
+            <span class="chart-scale" id="chart-scale"></span>
+          </div>
+        </header>
+
+        <div class="month-layout">
+          <div class="chart" role="group" aria-label="Доходы и расходы по месяцам"
+               aria-describedby="chart-help chart-scale">
+            <div class="chart-grid" id="chart-grid" aria-hidden="true"></div>
+            <div class="chart-months" id="chart-months"></div>
+          </div>
+
+          <aside class="month-detail" aria-labelledby="month-name">
+            <div class="month-heading">
+              <h3 id="month-name"></h3>
+              <span id="month-operations"></span>
+            </div>
+            <dl class="month-totals">
+              <div><dt>Доходы</dt><dd id="month-income"></dd></div>
+              <div><dt>Расходы</dt><dd id="month-expense"></dd></div>
+            </dl>
+            <h4>Расходы по категориям</h4>
+            <ul id="month-categories"></ul>
+          </aside>
+        </div>
+        <p id="month-announcement" class="sr-only" role="status"></p>
+      </section>
+
+      <section class="facts" aria-labelledby="facts-title">
+        <h2 id="facts-title">Год в деталях<span>.</span></h2>
+        <div class="facts-grid">
+          <article class="fact fact-receipt" id="largest-fact">
+            <h3>Самая большая трата</h3>
+            <p class="fact-number" id="largest-amount"></p>
+            <p class="fact-description" id="largest-description"></p>
+            <dl class="receipt-details">
+              <div><dt>Дата</dt><dd><time id="largest-date"></time></dd></div>
+              <div><dt>Категория</dt><dd id="largest-category"></dd></div>
+              <div><dt>Счёт</dt><dd id="largest-account"></dd></div>
+            </dl>
+          </article>
+          <article class="fact fact-payday" id="best-fact">
+            <h3 id="best-title">Самый успешный день</h3>
+            <p class="fact-number" id="best-net"></p>
+            <p class="fact-description"><time id="best-date"></time></p>
+            <p class="fact-note" id="best-breakdown"></p>
+            <p class="fact-note" id="best-sources"></p>
+          </article>
+          <article class="fact fact-cafe" id="category-fact">
+            <h3>Мелочь? За год набежало.</h3>
+            <p class="fact-number" id="cafe-total"></p>
+            <p class="fact-description" id="cafe-count"></p>
+            <p class="fact-note" id="cafe-average"></p>
+          </article>
+          <article class="fact fact-converter">
+            <h3 id="converter-title">Сколько это в вибраторах?</h3>
+            <output class="fact-number" id="toy-count"
+                    aria-labelledby="converter-title"
+                    for="equivalent-largest equivalent-year equivalent-cafe"></output>
+            <p class="fact-note" id="toy-caption"></p>
+            <fieldset class="equivalent-switch">
+              <legend class="sr-only">Сумма для сравнения</legend>
+              <label>
+                <input type="radio" name="equivalent" value="largest" id="equivalent-largest" checked>
+                <span>Крупнейшая трата</span>
+              </label>
+              <label>
+                <input type="radio" name="equivalent" value="year" id="equivalent-year">
+                <span>Все расходы</span>
+              </label>
+              <label>
+                <input type="radio" name="equivalent" value="cafe" id="equivalent-cafe">
+                <span id="equivalent-category-label">Кафе</span>
+              </label>
+            </fieldset>
+          </article>
+        </div>
+      </section>
+
+    </template>
+
+    <footer class="footer">
+      <span class="wordmark">
+        <span class="mark" aria-hidden="true"></span>ExPenis
+      </span>
+      <span>Итоги 2026</span>
+    </footer>
+  </div>
+</body>
+</html>

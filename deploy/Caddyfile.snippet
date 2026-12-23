@@ -18,6 +18,16 @@ expenis.g0g4.ru {
 		reverse_proxy 127.0.0.1:8000
 	}
 
+	redir /itogi/2026 /itogi/2026/ 308
+	handle_path /itogi/2026/* {
+		root * /var/www/expenis-itogi/2026
+		header {
+			Cache-Control "no-cache"
+			Content-Security-Policy "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+		}
+		file_server
+	}
+
 	handle {
 		root * /var/www/expenis
 
